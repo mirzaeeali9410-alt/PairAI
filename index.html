@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03040d">
+  <meta name="description" content="PairAI compares two questions by meaning, intent, and constraints.">
+  <title>PairAI — Two Questions. One Meaning.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-blue"></div><div class="ambient ambient-violet"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PairAI home"><img src="assets/pairai-logo.jpg" alt="PairAI logo"></a>
+    <a class="top-link" href="#analyzer">Try the analyzer <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> SEMANTIC QUESTION ANALYSIS</div>
+      <h1>Two questions.<br><span>One meaning?</span></h1>
+      <p class="hero-copy">Compare what questions really mean—not just the words they share.</p>
+      <a class="primary-link" href="#analyzer">Analyze a pair <span>↓</span></a>
+      <div class="hero-mark"><img src="assets/pairai-logo.jpg" alt="PairAI — Two Questions. One Meaning."></div>
+    </section>
+
+    <section class="analyzer panel" id="analyzer">
+      <div class="section-head">
+        <div><div class="eyebrow">01 / THE ANALYZER</div><h2>Compare questions</h2></div>
+        <span class="mode-chip"><span></span> Interactive preview</span>
+      </div>
+      <div class="question-grid">
+        <label class="question-field"><span>QUESTION 01</span><textarea id="q1" maxlength="700" placeholder="Type the first question…" aria-label="First question"></textarea><small><span id="count1">0</span> / 700</small></label>
+        <label class="question-field"><span>QUESTION 02</span><textarea id="q2" maxlength="700" placeholder="Type the second question…" aria-label="Second question"></textarea><small><span id="count2">0</span> / 700</small></label>
+      </div>
+      <div class="examples"><span>Try an example</span><button type="button" data-example="constraint">Extra constraint</button><button type="button" data-example="same">Similar meaning</button><button type="button" data-example="different">Different intent</button></div>
+      <div class="actions"><p id="status" role="status">Preview mode uses a lightweight local comparison. Connect the Python API for model-based results.</p><button id="analyze" class="analyze-btn" type="button">Analyze pair <span>↗</span></button></div>
+      <div id="result" class="result" hidden aria-live="polite">
+        <div class="result-top"><div><div class="eyebrow">02 / RESULT</div><h3 id="verdict">Questions analyzed</h3></div><div class="score"><strong id="score">—</strong><span>similarity<br>estimate</span></div></div>
+        <p id="summary" class="summary"></p>
+        <div class="result-grid"><div class="result-card"><span>SHARED INTENT</span><p id="shared"></p></div><div class="result-card"><span>KEY DIFFERENCE</span><p id="difference"></p></div></div>
+        <div class="explanation"><span>WHY IT MATTERS</span><p id="why"></p></div>
+        <p class="disclaimer">This is a demo preview, not a trained or calibrated NLP model. Results from the connected API will replace this preview.</p>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="eyebrow">03 / HOW IT WORKS</div><h2>Meaning over matching words.</h2>
+      <div class="steps"><article><span>01</span><h3>Read the intent</h3><p>Identify what each question is really asking.</p></article><article><span>02</span><h3>Find the difference</h3><p>Notice added limits, conditions, or goals.</p></article><article><span>03</span><h3>Explain the result</h3><p>Show whether the difference changes a complete answer.</p></article></div>
+    </section>
+  </main>
+  <footer><img src="assets/pairai-logo.jpg" alt="" /><span>PairAI · Two Questions. One Meaning.</span><a href="#analyzer">Back to analyzer ↑</a></footer>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
