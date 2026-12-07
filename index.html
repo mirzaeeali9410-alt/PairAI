@@ -12,7 +12,7 @@
   <div class="ambient ambient-blue"></div><div class="ambient ambient-violet"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="PairAI home"><img src="assets/pairai-logo.jpg" alt="PairAI logo"></a>
-    <a class="top-link" href="#analyzer">Try the analyzer <span>↗</span></a>
+    <button id="theme" class="tool">Light mode</button><a class="top-link" href="#analyzer">Try the analyzer <span>↗</span></a>
   </header>
 
   <main>
@@ -40,11 +40,11 @@
         <p id="summary" class="summary"></p>
         <div class="result-grid"><div class="result-card"><span>SHARED INTENT</span><p id="shared"></p></div><div class="result-card"><span>KEY DIFFERENCE</span><p id="difference"></p></div></div>
         <div class="explanation"><span>WHY IT MATTERS</span><p id="why"></p></div>
-        <p class="disclaimer">This is a demo preview, not a trained or calibrated NLP model. Results from the connected API will replace this preview.</p>
+        <div class="meter"><div id="meter-fill"></div></div><section class="extra"><h3>Word relationships</h3><p id="relation-note"></p><div id="relations"></div><h3>Word importance</h3><div id="importance"></div><h3>Question improvement</h3><button class="tool" id="rewrite">Suggest rewrite</button><p id="rewrite-result"></p><h3>Answer comparison</h3><div class="result-grid"><div class="result-card" id="answer1"></div><div class="result-card" id="answer2"></div></div><p id="answer-difference"></p><button class="tool" id="export">Download report</button></section>
       </div>
     </section>
 
-    <section class="how">
+    <section class="panel extra"><h2>Analysis history</h2><button class="tool" id="clear-history">Clear history</button><div id="history"></div></section><section class="panel extra"><h2>Model performance</h2><p id="metrics">No evaluation results available. Run the evaluation script against a labeled test dataset.</p></section><section class="how">
       <div class="eyebrow">03 / HOW IT WORKS</div><h2>Meaning over matching words.</h2>
       <div class="steps"><article><span>01</span><h3>Read the intent</h3><p>Identify what each question is really asking.</p></article><article><span>02</span><h3>Find the difference</h3><p>Notice added limits, conditions, or goals.</p></article><article><span>03</span><h3>Explain the result</h3><p>Show whether the difference changes a complete answer.</p></article></div>
     </section>
