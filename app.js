@@ -30,7 +30,7 @@ function localPreview(a, b) {
   const shared = [...wa].filter(w => wb.has(w)).slice(0, 7).join(', ') || 'No clear shared keywords';
   const looksRelated = score >= 25;
   return {
-    mode: 'preview', verdict: looksRelated ? 'Related wording detected' : 'Different wording detected',
+    verdict: looksRelated ? 'Related wording detected' : 'Different wording detected',
     similarity: score,
     summary: 'This is a simple keyword-overlap preview. It does not understand meaning the way a trained semantic model does.',
     shared_intent: `Shared keywords: ${shared}`,
@@ -80,27 +80,3 @@ analyzeButton.addEventListener('click', async () => {
     analyzeButton.innerHTML = 'Analyze pair <span>↗</span>';
   }
 });
-
-// Enhanced dashboard; all preview measurements are explicitly lexical.
-const $ = id => document.getElementById(id);
-let current = null, history = [];
-try { history = JSON.parse(localStorage.getItem('pairai-history') || '[]'); } catch {}
-function saveHistory(){try{localStorage.setItem('pairai-history',JSON.stringify(history));}catch{}}
-function renderHistory(){ $('history').replaceChildren(); history.forEach(h=>{const b=document.createElement('button');b.className='tool history-item';b.textContent=h.a+' ↔ '+h.b+' · '+h.data.similarity+' ('+(h.data.mode||'preview')+')';b.onclick=()=>{q1.value=h.a;q2.value=h.b;[q1,q2].forEach(f=>f.dispatchEvent(new Event('input')));show(h.data,false);};$('history').append(b);}); }
-$('clear-history').onclick=()=>{history=[];saveHistory();renderHistory();};renderHistory();
-$('theme').onclick=()=>{const light=document.documentElement.classList.toggle('light');$('theme').textContent=light?'Dark mode':'Light mode';};
-const originalShow=show;
-show=function(data,record=true){
- originalShow(data); const a=q1.value.trim(),b=q2.value.trim();current={a,b,data};
- const semantic=data.mode==='semantic'; const score=Math.max(0,Math.min(100,Number(data.similarity)||0)); $('score').textContent=score.toFixed(1)+'%'; $('meter-fill').style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>$('meter-fill').style.width=score+'%'));
- const words=s=>[...new Set(s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[])];const wa=words(a),wb=words(b);
- const links=data.links||wa.filter(w=>wb.includes(w)).map(w=>({a:w,b:w,score:1}));
- $('relation-note').textContent=semantic?'Token embedding cosine similarity; not causal attribution.':'Preview: exact word matches only.';
- $('relations').replaceChildren();links.slice(0,20).forEach((l,i)=>{const row=document.createElement('div');row.className='relation';row.style.animationDelay=i*45+'ms';const x=document.createElement('span'),y=document.createElement('span'),line=document.createElement('i');x.textContent=l.a;y.textContent=l.b;line.style.opacity=Math.max(.15,l.score);line.title='Relationship: '+Math.round(l.score*100)+'%';row.append(x,line,y);$('relations').append(row);});if(!links.length)$('relations').textContent='No matching relationships found.';
- $('importance').replaceChildren();(data.importance||[]).forEach(t=>{const el=document.createElement('span');el.className='token';el.textContent=t.word+' · '+t.delta.toFixed(1)+' pts';$('importance').append(el);});if(!data.importance)$('importance').textContent='Requires semantic backend. Scores measure change when a word is removed.';
- $('rewrite-result').textContent='';$('answer1').textContent=data.answer1||'Language model not configured.';$('answer2').textContent=data.answer2||'Language model not configured.';$('answer-difference').textContent=data.answer_difference||'';
- if(record){history.unshift(current);history=history.slice(0,20);saveHistory();renderHistory();}
-};
-$('rewrite').onclick=()=>{$('rewrite-result').textContent=current?.data.rewrite||'Connect the optional language model to generate a rewrite.';};
-$('export').onclick=()=>{if(!current)return;const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='pairai-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-fetch('metrics.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(m=>{$('metrics').textContent=Object.entries(m).map(([k,v])=>k+': '+JSON.stringify(v)).join(' · ');}).catch(()=>{});
