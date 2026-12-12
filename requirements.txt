@@ -1,0 +1,6 @@
+flask
+sentence-transformers
+numpy
+scikit-learn
+openai
+gunicorn
