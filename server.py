@@ -15,7 +15,7 @@ CORS(app, resources={
 })
 
 print("Loading PairAI semantic model...")
-model = TextEmbedding(model_name="intfloat/multilingual-e5-small")
+model = TextEmbedding(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 print("PairAI model loaded!")
 
 THRESHOLD = float(os.getenv("PAIRAI_THRESHOLD", "0.75"))
