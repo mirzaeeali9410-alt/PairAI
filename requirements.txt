@@ -1,7 +1,6 @@
 flask
-sentence-transformers
+flask-cors
+fastembed
 numpy
-scikit-learn
 openai
 gunicorn
-flask-cors
